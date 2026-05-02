@@ -1,0 +1,103 @@
+{
+  "timestamp": "2026-05-01T08:30:00.000Z",
+  "version": "fixture",
+  "buildUrl": "",
+  "branch": "main",
+  "buildCause": "Manual",
+  "commitAuthor": "your.name",
+  "commitMessage": "example: add home page smoke tests",
+  "projects": ["dom", "http", "records"],
+  "duration": 18400,
+  "stats": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1,
+    "skipped": 1,
+    "flaky": 0,
+    "successRate": "80.0"
+  },
+  "suites": [
+    {
+      "name": "baseline - home",
+      "specName": "home",
+      "folder": "baseline",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "retried": 0,
+      "failures": [],
+      "retries": [],
+      "skips": []
+    },
+    {
+      "name": "baseline - health",
+      "specName": "health",
+      "folder": "baseline",
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "retried": 0,
+      "failures": [
+        {
+          "project": "http",
+          "title": "GET /version returns 200 with parseable JSON",
+          "error": "expect(received).toBe(expected): Expected: 200, Received: 503",
+          "file": "tests/shared/http/health.spec.js",
+          "line": 18
+        }
+      ],
+      "retries": [],
+      "skips": []
+    },
+    {
+      "name": "baseline - sample-config",
+      "specName": "sample-config",
+      "folder": "baseline",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "retried": 0,
+      "failures": [],
+      "retries": [],
+      "skips": []
+    },
+    {
+      "name": "next - feature-smoke",
+      "specName": "feature-smoke",
+      "folder": "next",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 1,
+      "retried": 0,
+      "failures": [],
+      "retries": [],
+      "skips": [
+        {
+          "project": "dom",
+          "title": "new feature renders correctly",
+          "reason": "TICKET-5: feature not deployed on this instance yet",
+          "file": "tests/next/dom/feature-smoke.spec.js"
+        }
+      ]
+    }
+  ],
+  "slowTests": [
+    {"title": "home page returns 200 and renders body content", "duration": 8200, "project": "dom"}
+  ],
+  "skippedTests": [
+    {"title": "new feature renders correctly", "project": "dom", "file": "tests/next/dom/feature-smoke.spec.js"}
+  ],
+  "failedTests": [
+    {
+      "project": "http",
+      "title": "GET /version returns 200 with parseable JSON",
+      "error": "expect(received).toBe(expected): Expected: 200, Received: 503",
+      "file": "tests/shared/http/health.spec.js",
+      "line": 18
+    }
+  ]
+}

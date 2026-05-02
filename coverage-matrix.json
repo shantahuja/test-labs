@@ -1,0 +1,26 @@
+{
+  "$comment": "Owned by test-labs. Edit through a PR. CODEOWNERS (if you add one) enforces that.",
+  "ci": {
+    "folders": ["shared"],
+    "$folders_comment": "Test folders CI runs on PRs and pushes (under tests/<folder>/). Cadence-driven nightly runs use the *Folders blocks below instead — see runner/schedule.cjs."
+  },
+  "nightlyFolders": {
+    "$comment": "Folders that run every night via the scheduled cron (Jenkinsfile -> pnpm test:scheduled). Smoke-level coverage that should never go stale.",
+    "folders": ["shared"]
+  },
+  "weeklyFolders": {
+    "$comment": "Folders that run additionally on Mondays. Heavier suites that don't earn a nightly slot.",
+    "folders": []
+  },
+  "biweeklyFolders": {
+    "$comment": "Folders that run additionally on Mondays in odd ISO weeks. Use this for low-frequency targets (backport patch streams, archived releases that still need parity coverage).",
+    "folders": []
+  },
+  "covered": {
+    "$comment": "Source of truth for which work items have automation coverage. Each entry maps a ticket number to the spec(s) that assert against it. The 'check:coverage' script (pnpm check:coverage) cross-checks this against actual annotation() calls in spec files.",
+    "next": {
+      "$comment": "Replace 'next' with your release name. Add as many release blocks as you want.",
+      "tickets": {}
+    }
+  }
+}
