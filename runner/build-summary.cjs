@@ -59,7 +59,12 @@ function truncate(text, max = ERROR_TRUNCATE) {
 
 function summarize(merged) {
   const summary = {
-    timestamp: new Date().toISOString(),
+    timestamp: new Date().toLocaleString('en-US', {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: false, timeZoneName: 'short'
+    }),
     version: process.env.BUILD_VERSION || 'unknown',
     buildUrl: process.env.BUILD_URL
       ? decodeURIComponent(process.env.BUILD_URL)
